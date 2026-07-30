@@ -39,6 +39,16 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
           50% { transform: translateY(-30px) scale(1.1); opacity: 0.2; }
         }
 
+        @keyframes orbit {
+          0% { transform: translate(0, 0) rotate(0deg); }
+          100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        @keyframes pulse-node {
+          0%, 100% { r: 3; opacity: 0.4; }
+          50% { r: 4; opacity: 0.7; }
+        }
+
         .animated-bg {
           position: fixed;
           top: 0;
@@ -86,6 +96,39 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
           left: 25%;
           animation-delay: 4s;
         }
+
+        /* Network particles */
+        .network-layer {
+          position: absolute;
+          inset: 0;
+        }
+
+        svg {
+          width: 100%;
+          height: 100%;
+        }
+
+        .node {
+          animation: pulse-node 3s ease-in-out infinite;
+        }
+
+        .node:nth-child(1) { animation-delay: 0s; }
+        .node:nth-child(2) { animation-delay: 0.3s; }
+        .node:nth-child(3) { animation-delay: 0.6s; }
+        .node:nth-child(4) { animation-delay: 0.9s; }
+        .node:nth-child(5) { animation-delay: 1.2s; }
+
+        .connection {
+          stroke: url(#gradient-line);
+          stroke-width: 1;
+          opacity: 0.25;
+          animation: connection-pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes connection-pulse {
+          0%, 100% { opacity: 0.15; }
+          50% { opacity: 0.35; }
+        }
       `}</style>
 
       {/* Animated background */}
@@ -93,6 +136,45 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
         <div className="glow-orb orb-1" />
         <div className="glow-orb orb-2" />
         <div className="glow-orb orb-3" />
+
+        {/* Network particles */}
+        <div className="network-layer">
+          <svg viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <linearGradient id="gradient-line" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#00A8E8" stopOpacity="0.4" />
+                <stop offset="100%" stopColor="#A855F7" stopOpacity="0.4" />
+              </linearGradient>
+            </defs>
+
+            {/* Connecting lines */}
+            <line x1="150" y1="100" x2="350" y2="250" className="connection" />
+            <line x1="350" y1="250" x2="600" y2="150" className="connection" />
+            <line x1="600" y1="150" x2="800" y2="400" className="connection" />
+            <line x1="800" y1="400" x2="950" y2="200" className="connection" />
+            <line x1="950" y1="200" x2="600" y2="150" className="connection" />
+            <line x1="150" y1="100" x2="600" y2="150" className="connection" />
+            <line x1="350" y1="250" x2="800" y2="400" className="connection" />
+
+            <line x1="200" y1="650" x2="500" y2="550" className="connection" />
+            <line x1="500" y1="550" x2="750" y2="700" className="connection" />
+            <line x1="750" y1="700" x2="950" y2="550" className="connection" />
+            <line x1="950" y1="550" x2="500" y2="550" className="connection" />
+            <line x1="200" y1="650" x2="750" y2="700" className="connection" />
+
+            {/* Nodes */}
+            <circle cx="150" cy="100" r="4" fill="#00A8E8" className="node" />
+            <circle cx="350" cy="250" r="4" fill="#A855F7" className="node" />
+            <circle cx="600" cy="150" r="4" fill="#00A8E8" className="node" />
+            <circle cx="800" cy="400" r="4" fill="#A855F7" className="node" />
+            <circle cx="950" cy="200" r="4" fill="#00A8E8" className="node" />
+
+            <circle cx="200" cy="650" r="4" fill="#A855F7" className="node" />
+            <circle cx="500" cy="550" r="4" fill="#00A8E8" className="node" />
+            <circle cx="750" cy="700" r="4" fill="#A855F7" className="node" />
+            <circle cx="950" cy="550" r="4" fill="#00A8E8" className="node" />
+          </svg>
+        </div>
       </div>
 
       {/* Hero Section - Centered */}
