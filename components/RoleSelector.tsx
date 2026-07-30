@@ -58,72 +58,67 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
         }
       `}</style>
 
-      {/* Background animated spider chart - 10% opacity */}
-      <div className="bg-spider">
-        <svg width="800" height="800" viewBox="0 0 300 300">
-          {/* Grid */}
-          {[1, 2, 3, 4].map((level) => {
-            const r = (level / 4) * 110;
-            return (
-              <circle
-                key={`bg-grid-${level}`}
-                cx="150"
-                cy="150"
-                r={r}
-                fill="none"
-                stroke="#00A8E8"
-                strokeWidth="0.5"
-                opacity="0.15"
-              />
-            );
-          })}
+      {/* Dynamic interactive background */}
+      <div className="fixed inset-0 -z-10 overflow-hidden">
+        <style>{`
+          @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+          }
 
-          {/* Axes */}
-          {['Design', 'Tech', 'Strategy', 'Craft'].map((label, i) => {
-            const angle = (i / 4) * Math.PI * 2 - Math.PI / 2;
-            const x = 150 + 130 * Math.cos(angle);
-            const y = 150 + 130 * Math.sin(angle);
-            return (
-              <g key={`bg-axis-${i}`}>
-                <line
-                  x1="150"
-                  y1="150"
-                  x2={x}
-                  y2={y}
-                  stroke="#00A8E8"
-                  strokeWidth="0.5"
-                  opacity="0.1"
-                />
-              </g>
-            );
-          })}
+          @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.08; }
+            50% { transform: translateY(-40px) rotate(180deg); opacity: 0.15; }
+          }
 
-          {/* Background polygon */}
-          <polygon
-            points="150,40 210,130 170,200 90,200 50,130"
-            fill="#00A8E8"
-            opacity="0.1"
-            stroke="none"
-          />
+          @keyframes pulse-glow {
+            0%, 100% { opacity: 0.05; }
+            50% { opacity: 0.15; }
+          }
 
-          {/* Background vertices */}
-          {[
-            { x: 150, y: 40 },
-            { x: 210, y: 130 },
-            { x: 170, y: 200 },
-            { x: 90, y: 200 },
-            { x: 50, y: 130 },
-          ].map((point, i) => (
-            <circle
-              key={`bg-v-${i}`}
-              cx={point.x}
-              cy={point.y}
-              r="4"
-              fill="#00A8E8"
-              opacity="0.15"
-            />
-          ))}
-        </svg>
+          .bg-gradient-animated {
+            background: linear-gradient(135deg,
+              #FAFAF8 0%,
+              #F0F8FF 25%,
+              #FFF8F0 50%,
+              #F0F8FF 75%,
+              #FAFAF8 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease-in-out infinite;
+          }
+
+          .float-shape {
+            position: absolute;
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+          }
+
+          .glow-1 {
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, rgba(0, 168, 232, 0.1) 0%, transparent 70%);
+            top: 10%; left: 10%;
+            animation: pulse-glow 8s ease-in-out infinite;
+          }
+
+          .glow-2 {
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.08) 0%, transparent 70%);
+            top: 50%; right: 5%;
+            animation: pulse-glow 6s ease-in-out infinite;
+          }
+
+          .glow-3 {
+            width: 250px; height: 250px;
+            background: radial-gradient(circle, rgba(0, 168, 232, 0.08) 0%, transparent 70%);
+            bottom: 10%; left: 30%;
+            animation: pulse-glow 7s ease-in-out infinite;
+          }
+        `}</style>
+
+        <div className="bg-gradient-animated absolute inset-0" />
+        <div className="float-shape glow-1" />
+        <div className="float-shape glow-2" />
+        <div className="float-shape glow-3" />
       </div>
 
       {/* Hero Section - Centered */}
@@ -185,14 +180,8 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
               <Link
                 key={roleId}
                 href={`/quiz/${encodeURIComponent(roleId)}`}
-                className="group block rounded-2xl border-2 border-[#E5E3E0] bg-white p-8 overflow-hidden hover:border-[#00A8E8] hover:shadow-xl hover:scale-105 transition-all duration-300"
+                className="group block rounded-2xl border-2 border-[#E5E3E0] bg-white/95 backdrop-blur-sm p-8 overflow-hidden hover:border-[#00A8E8] hover:shadow-2xl hover:scale-105 transition-all duration-300"
               >
-                {/* Accent bar */}
-                <div
-                  className="absolute top-0 left-0 right-0 h-1"
-                  style={{ backgroundColor: accentColor }}
-                />
-
                 <h3 style={{ fontFamily: "'Crimson Text', serif" }} className="text-3xl font-bold text-[#0F0F0F] mb-2">
                   {role.name}
                 </h3>
