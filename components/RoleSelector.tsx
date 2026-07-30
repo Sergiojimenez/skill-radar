@@ -110,20 +110,23 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
               .spider-polygon {
                 stroke-dasharray: 400;
                 animation: spiderDraw 2.5s ease-out forwards, fillGrow 3s ease-out forwards;
+                animation-iteration-count: infinite;
+                animation-delay: 0s, 0s;
               }
 
               .spider-vertex {
                 animation: vertexPulse 2s ease-in-out infinite;
               }
 
-              .spider-vertex:nth-child(1) { animation-delay: 1s; }
-              .spider-vertex:nth-child(2) { animation-delay: 1.2s; }
-              .spider-vertex:nth-child(3) { animation-delay: 1.4s; }
-              .spider-vertex:nth-child(4) { animation-delay: 1.6s; }
-              .spider-vertex:nth-child(5) { animation-delay: 1.8s; }
+              .spider-vertex:nth-child(1) { animation-delay: 4.5s; }
+              .spider-vertex:nth-child(2) { animation-delay: 4.7s; }
+              .spider-vertex:nth-child(3) { animation-delay: 4.9s; }
+              .spider-vertex:nth-child(4) { animation-delay: 5.1s; }
+              .spider-vertex:nth-child(5) { animation-delay: 5.3s; }
 
               .spider-label {
-                animation: labelFade 3s ease-out forwards;
+                animation: labelFade 3s ease-out forwards infinite;
+                animation-delay: 2.1s;
               }
 
               .spider-grid {
