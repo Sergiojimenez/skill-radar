@@ -49,6 +49,24 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
           50% { r: 4; opacity: 0.7; }
         }
 
+        @keyframes drift-1 {
+          0%, 100% { transform: translate(0, 0); }
+          33% { transform: translate(15px, -20px); }
+          66% { transform: translate(-10px, 15px); }
+        }
+
+        @keyframes drift-2 {
+          0%, 100% { transform: translate(0, 0); }
+          33% { transform: translate(-12px, 18px); }
+          66% { transform: translate(20px, -10px); }
+        }
+
+        @keyframes drift-3 {
+          0%, 100% { transform: translate(0, 0); }
+          33% { transform: translate(18px, 12px); }
+          66% { transform: translate(-15px, -20px); }
+        }
+
         .animated-bg {
           position: fixed;
           top: 0;
@@ -110,13 +128,26 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
 
         .node {
           animation: pulse-node 3s ease-in-out infinite;
+          transform-origin: center;
         }
 
+        /* Stagger pulse */
         .node:nth-child(1) { animation-delay: 0s; }
         .node:nth-child(2) { animation-delay: 0.3s; }
         .node:nth-child(3) { animation-delay: 0.6s; }
         .node:nth-child(4) { animation-delay: 0.9s; }
         .node:nth-child(5) { animation-delay: 1.2s; }
+
+        /* Add drift movement */
+        #node-1 { animation: pulse-node 3s ease-in-out infinite, drift-1 8s ease-in-out infinite; }
+        #node-2 { animation: pulse-node 3s ease-in-out infinite, drift-2 9s ease-in-out infinite; animation-delay: 0.3s, 0.5s; }
+        #node-3 { animation: pulse-node 3s ease-in-out infinite, drift-3 10s ease-in-out infinite; animation-delay: 0.6s, 1s; }
+        #node-4 { animation: pulse-node 3s ease-in-out infinite, drift-1 11s ease-in-out infinite; animation-delay: 0.9s, 1.5s; }
+        #node-5 { animation: pulse-node 3s ease-in-out infinite, drift-2 12s ease-in-out infinite; animation-delay: 1.2s, 2s; }
+        #node-6 { animation: pulse-node 3s ease-in-out infinite, drift-3 8.5s ease-in-out infinite; animation-delay: 0s, 0.7s; }
+        #node-7 { animation: pulse-node 3s ease-in-out infinite, drift-1 9.5s ease-in-out infinite; animation-delay: 0.3s, 1.2s; }
+        #node-8 { animation: pulse-node 3s ease-in-out infinite, drift-2 10.5s ease-in-out infinite; animation-delay: 0.6s, 1.8s; }
+        #node-9 { animation: pulse-node 3s ease-in-out infinite, drift-3 11.5s ease-in-out infinite; animation-delay: 0.9s, 2.3s; }
 
         .connection {
           stroke: url(#gradient-line);
@@ -163,16 +194,16 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
             <line x1="200" y1="650" x2="750" y2="700" className="connection" />
 
             {/* Nodes */}
-            <circle cx="150" cy="100" r="4" fill="#00A8E8" className="node" />
-            <circle cx="350" cy="250" r="4" fill="#A855F7" className="node" />
-            <circle cx="600" cy="150" r="4" fill="#00A8E8" className="node" />
-            <circle cx="800" cy="400" r="4" fill="#A855F7" className="node" />
-            <circle cx="950" cy="200" r="4" fill="#00A8E8" className="node" />
+            <circle id="node-1" cx="150" cy="100" r="4" fill="#00A8E8" className="node" />
+            <circle id="node-2" cx="350" cy="250" r="4" fill="#A855F7" className="node" />
+            <circle id="node-3" cx="600" cy="150" r="4" fill="#00A8E8" className="node" />
+            <circle id="node-4" cx="800" cy="400" r="4" fill="#A855F7" className="node" />
+            <circle id="node-5" cx="950" cy="200" r="4" fill="#00A8E8" className="node" />
 
-            <circle cx="200" cy="650" r="4" fill="#A855F7" className="node" />
-            <circle cx="500" cy="550" r="4" fill="#00A8E8" className="node" />
-            <circle cx="750" cy="700" r="4" fill="#A855F7" className="node" />
-            <circle cx="950" cy="550" r="4" fill="#00A8E8" className="node" />
+            <circle id="node-6" cx="200" cy="650" r="4" fill="#A855F7" className="node" />
+            <circle id="node-7" cx="500" cy="550" r="4" fill="#00A8E8" className="node" />
+            <circle id="node-8" cx="750" cy="700" r="4" fill="#A855F7" className="node" />
+            <circle id="node-9" cx="950" cy="550" r="4" fill="#00A8E8" className="node" />
           </svg>
         </div>
       </div>
