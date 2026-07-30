@@ -18,6 +18,18 @@ export default function QuizFlow({ role, onComplete }: QuizFlowProps) {
   const currentQuestion = questions[currentIndex];
   const progress = (currentIndex + 1) / questions.length;
 
+  // Get skill description from framework
+  const getSkillInfo = () => {
+    if (!currentQuestion.skill_id) return { name: '', description: '' };
+    const block = role.blocks[currentQuestion.block_id];
+    if (!block) return { name: '', description: '' };
+    const skill = block.skills[currentQuestion.skill_id];
+    if (!skill) return { name: '', description: '' };
+    return { name: currentQuestion.skill_id, description: skill.description };
+  };
+
+  const { name: skillName, description: skillDescription } = getSkillInfo();
+
   const handleAnswer = useCallback(
     (level: 1 | 2 | 3 | 4) => {
       setAnswers((prev) => ({
@@ -77,6 +89,8 @@ export default function QuizFlow({ role, onComplete }: QuizFlowProps) {
           question={currentQuestion}
           selectedLevel={answers[currentQuestion.id]}
           onAnswer={handleAnswer}
+          skillName={skillName}
+          skillDescription={skillDescription}
         />
 
         {/* Navigation */}

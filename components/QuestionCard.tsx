@@ -6,6 +6,8 @@ interface QuestionCardProps {
   question: Question;
   selectedLevel?: number;
   onAnswer: (level: 1 | 2 | 3 | 4) => void;
+  skillName?: string;
+  skillDescription?: string;
 }
 
 const LEVEL_BADGES = ['Aprendizaje', 'Adopción', 'Maestría', 'Legacy'];
@@ -16,29 +18,31 @@ const LEVEL_COLORS = {
   4: { accent: '#10B981', label: 'Maestro' },
 };
 
-export default function QuestionCard({ question, selectedLevel, onAnswer }: QuestionCardProps) {
+export default function QuestionCard({
+  question,
+  selectedLevel,
+  onAnswer,
+  skillName,
+  skillDescription
+}: QuestionCardProps) {
   return (
     <div className="space-y-6">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
       `}</style>
 
-      {/* Question Header */}
-      <div>
-        <h2 style={{ fontFamily: "'Crimson Text', serif" }} className="text-4xl font-bold text-[#0F0F0F] mb-3 leading-tight">
-          {question.question}
+      {/* Skill Name + Description */}
+      <div className="bg-[#F5F3F0] rounded-lg p-6 border border-[#E5E3E0]">
+        <p className="text-xs font-bold text-[#00A8E8] uppercase tracking-wider mb-2">
+          Evaluando
+        </p>
+        <h2 style={{ fontFamily: "'Crimson Text', serif" }} className="text-2xl font-bold text-[#0F0F0F] mb-2">
+          {skillName || question.question}
         </h2>
-        {question.type === 'cross_skill' && question.cross_skills && (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {question.cross_skills.map((skill) => (
-              <span
-                key={skill}
-                className="text-xs px-3 py-1.5 rounded-md bg-[#E5E3E0] text-[#0F0F0F] font-semibold"
-              >
-                {skill}
-              </span>
-            ))}
-          </div>
+        {skillDescription && (
+          <p className="text-sm text-[#404040] leading-relaxed">
+            {skillDescription}
+          </p>
         )}
       </div>
 
