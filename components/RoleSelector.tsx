@@ -61,80 +61,81 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
           </div>
 
           {/* Right: Animated Spider Chart */}
-          <div className="hidden lg:flex items-center justify-center">
+          <div className="hidden lg:flex items-center justify-center relative">
             <style>{`
               @keyframes spiderDraw {
-                0% {
-                  stroke-dashoffset: 400;
-                }
-                100% {
-                  stroke-dashoffset: 0;
-                }
+                0% { stroke-dashoffset: 500; }
+                100% { stroke-dashoffset: 0; }
               }
 
               @keyframes vertexPulse {
-                0%, 100% {
-                  r: 5;
-                  opacity: 1;
-                }
-                50% {
-                  r: 7;
-                  opacity: 0.8;
-                }
+                0%, 100% { r: 6; opacity: 1; filter: drop-shadow(0 0 0px #00A8E8); }
+                50% { r: 9; opacity: 0.7; filter: drop-shadow(0 0 8px #00A8E8); }
               }
 
               @keyframes fillGrow {
-                0% {
-                  fill-opacity: 0;
-                }
-                50% {
-                  fill-opacity: 0.15;
-                }
-                100% {
-                  fill-opacity: 0.25;
-                }
+                0% { fill-opacity: 0; }
+                50% { fill-opacity: 0.2; }
+                100% { fill-opacity: 0.35; }
               }
 
               @keyframes labelFade {
-                0% {
-                  opacity: 0;
-                }
-                70% {
-                  opacity: 0;
-                }
-                100% {
-                  opacity: 1;
-                }
+                0% { opacity: 0; }
+                70% { opacity: 0; }
+                100% { opacity: 1; }
+              }
+
+              @keyframes cloudFloat {
+                0% { transform: translateX(-10px); opacity: 0.3; }
+                50% { transform: translateX(10px); opacity: 0.5; }
+                100% { transform: translateX(-10px); opacity: 0.3; }
+              }
+
+              @keyframes bgGlow {
+                0%, 100% { opacity: 0.1; }
+                50% { opacity: 0.2; }
+              }
+
+              .spider-container {
+                background: radial-gradient(circle at 50% 50%, #00A8E814 0%, transparent 70%);
+                animation: bgGlow 6s ease-in-out infinite;
+                border-radius: 50%;
               }
 
               .spider-polygon {
-                stroke-dasharray: 400;
-                animation: spiderDraw 2.5s ease-out forwards, fillGrow 3s ease-out forwards;
+                stroke-dasharray: 500;
+                animation: spiderDraw 2.8s cubic-bezier(0.34, 1.56, 0.64, 1) forwards, fillGrow 3.2s ease-out forwards;
                 animation-iteration-count: infinite;
-                animation-delay: 0s, 0s;
+                filter: drop-shadow(0 0 12px rgba(0, 168, 232, 0.4));
               }
 
               .spider-vertex {
-                animation: vertexPulse 2s ease-in-out infinite;
+                animation: vertexPulse 2.4s ease-in-out infinite;
               }
 
-              .spider-vertex:nth-child(1) { animation-delay: 4.5s; }
-              .spider-vertex:nth-child(2) { animation-delay: 4.7s; }
-              .spider-vertex:nth-child(3) { animation-delay: 4.9s; }
-              .spider-vertex:nth-child(4) { animation-delay: 5.1s; }
-              .spider-vertex:nth-child(5) { animation-delay: 5.3s; }
+              .spider-vertex:nth-child(1) { animation-delay: 5.2s; }
+              .spider-vertex:nth-child(2) { animation-delay: 5.4s; }
+              .spider-vertex:nth-child(3) { animation-delay: 5.6s; }
+              .spider-vertex:nth-child(4) { animation-delay: 5.8s; }
+              .spider-vertex:nth-child(5) { animation-delay: 6.0s; }
 
               .spider-label {
-                animation: labelFade 3s ease-out forwards infinite;
-                animation-delay: 2.1s;
+                animation: labelFade 3.2s ease-out forwards infinite;
+                animation-delay: 2.4s;
               }
 
               .spider-grid {
-                opacity: 0.6;
+                opacity: 0.4;
+              }
+
+              .spider-cloud {
+                animation: cloudFloat 8s ease-in-out infinite;
               }
             `}</style>
 
-            <svg width="320" height="320" viewBox="0 0 300 300" className="drop-shadow-lg">
+            <div className="spider-container absolute inset-0 w-96 h-96" style={{ pointerEvents: 'none' }} />
+
+            <svg width="420" height="420" viewBox="0 0 300 300" className="drop-shadow-2xl relative z-10">
               {/* Animated grid */}
               {[1, 2, 3, 4].map((level) => {
                 const r = (level / 4) * 110;
@@ -180,44 +181,56 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
                 );
               })}
 
+              {/* Background glow circle */}
+              <defs>
+                <filter id="spiderGlow">
+                  <feGaussianBlur stdDeviation="4" result="coloredBlur" />
+                  <feMerge>
+                    <feMergeNode in="coloredBlur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
               {/* Animated polygon + fill */}
               <polygon
-                points="150,40 200,120 160,180 100,180 60,120"
+                points="150,40 210,130 170,200 90,200 50,130"
                 fill="#00A8E8"
                 stroke="#00A8E8"
-                strokeWidth="3"
+                strokeWidth="3.5"
                 strokeLinecap="round"
                 strokeLinejoin="round"
                 className="spider-polygon"
+                filter="url(#spiderGlow)"
               />
 
-              {/* Animated vertices */}
+              {/* Animated vertices - larger */}
               {[
                 { x: 150, y: 40 },
-                { x: 200, y: 120 },
-                { x: 160, y: 180 },
-                { x: 100, y: 180 },
-                { x: 60, y: 120 },
+                { x: 210, y: 130 },
+                { x: 170, y: 200 },
+                { x: 90, y: 200 },
+                { x: 50, y: 130 },
               ].map((point, i) => (
                 <circle
                   key={`v-${i}`}
                   cx={point.x}
                   cy={point.y}
-                  r="5"
+                  r="6"
                   fill="#00A8E8"
                   stroke="#FAFAF8"
-                  strokeWidth="2.5"
+                  strokeWidth="3"
                   className="spider-vertex"
                 />
               ))}
 
-              {/* Center pulse indicator */}
+              {/* Center core */}
               <circle
                 cx="150"
                 cy="150"
-                r="3"
+                r="4"
                 fill="#00A8E8"
-                opacity="0.6"
+                opacity="0.8"
               />
             </svg>
           </div>
