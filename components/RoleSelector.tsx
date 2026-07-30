@@ -18,7 +18,7 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
   const roles = Object.keys(framework.roles);
 
   return (
-    <div className="min-h-screen bg-[#FAFAF8] overflow-hidden">
+    <div className="min-h-screen bg-[#FAFAF8] overflow-hidden relative">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
@@ -29,100 +29,74 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
           font-family: 'Crimson Text', Georgia, serif;
         }
 
-        @keyframes spiderRotate {
-          0% { transform: rotate(0deg); }
-          100% { transform: rotate(360deg); }
+        @keyframes gradientShift {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
         }
 
-        @keyframes spiderPulse {
-          0%, 100% { opacity: 0.08; }
-          50% { opacity: 0.12; }
+        @keyframes floatGlow {
+          0%, 100% { transform: translateY(0) scale(1); opacity: 0.12; }
+          50% { transform: translateY(-30px) scale(1.1); opacity: 0.2; }
         }
 
-        @keyframes vertexGlow {
-          0%, 100% { r: 4; opacity: 0.15; }
-          50% { r: 6; opacity: 0.2; }
-        }
-
-        .bg-spider {
+        .animated-bg {
           position: fixed;
-          top: 50%;
-          left: 50%;
-          transform: translate(-50%, -50%);
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
           z-index: 0;
+          background: linear-gradient(-45deg, #FAFAF8, #F0F8FF, #FFF8F0, #F0F8FF);
+          background-size: 400% 400%;
+          animation: gradientShift 12s ease infinite;
           pointer-events: none;
         }
 
-        .bg-spider svg {
-          animation: spiderRotate 20s linear infinite, spiderPulse 4s ease-in-out infinite;
+        .glow-orb {
+          position: absolute;
+          border-radius: 50%;
+          filter: blur(40px);
+          pointer-events: none;
+          animation: floatGlow 8s ease-in-out infinite;
+        }
+
+        .orb-1 {
+          width: 280px;
+          height: 280px;
+          background: radial-gradient(circle, rgba(0, 168, 232, 0.25), transparent);
+          top: 15%;
+          left: 5%;
+          animation-delay: 0s;
+        }
+
+        .orb-2 {
+          width: 350px;
+          height: 350px;
+          background: radial-gradient(circle, rgba(168, 85, 247, 0.2), transparent);
+          top: 45%;
+          right: 10%;
+          animation-delay: 2s;
+        }
+
+        .orb-3 {
+          width: 300px;
+          height: 300px;
+          background: radial-gradient(circle, rgba(0, 168, 232, 0.15), transparent);
+          bottom: 15%;
+          left: 25%;
+          animation-delay: 4s;
         }
       `}</style>
 
-      {/* Dynamic interactive background */}
-      <div className="fixed inset-0 -z-10 overflow-hidden">
-        <style>{`
-          @keyframes gradientShift {
-            0%, 100% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-          }
-
-          @keyframes float {
-            0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.08; }
-            50% { transform: translateY(-40px) rotate(180deg); opacity: 0.15; }
-          }
-
-          @keyframes pulse-glow {
-            0%, 100% { opacity: 0.05; }
-            50% { opacity: 0.15; }
-          }
-
-          .bg-gradient-animated {
-            background: linear-gradient(135deg,
-              #FAFAF8 0%,
-              #F0F8FF 25%,
-              #FFF8F0 50%,
-              #F0F8FF 75%,
-              #FAFAF8 100%);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease-in-out infinite;
-          }
-
-          .float-shape {
-            position: absolute;
-            border-radius: 50%;
-            animation: float 6s ease-in-out infinite;
-          }
-
-          .glow-1 {
-            width: 300px; height: 300px;
-            background: radial-gradient(circle, rgba(0, 168, 232, 0.1) 0%, transparent 70%);
-            top: 10%; left: 10%;
-            animation: pulse-glow 8s ease-in-out infinite;
-          }
-
-          .glow-2 {
-            width: 400px; height: 400px;
-            background: radial-gradient(circle, rgba(168, 85, 247, 0.08) 0%, transparent 70%);
-            top: 50%; right: 5%;
-            animation: pulse-glow 6s ease-in-out infinite;
-          }
-
-          .glow-3 {
-            width: 250px; height: 250px;
-            background: radial-gradient(circle, rgba(0, 168, 232, 0.08) 0%, transparent 70%);
-            bottom: 10%; left: 30%;
-            animation: pulse-glow 7s ease-in-out infinite;
-          }
-        `}</style>
-
-        <div className="bg-gradient-animated absolute inset-0" />
-        <div className="float-shape glow-1" />
-        <div className="float-shape glow-2" />
-        <div className="float-shape glow-3" />
+      {/* Animated background */}
+      <div className="animated-bg">
+        <div className="glow-orb orb-1" />
+        <div className="glow-orb orb-2" />
+        <div className="glow-orb orb-3" />
       </div>
 
       {/* Hero Section - Centered */}
-      <div className="relative z-10 min-h-screen flex items-center justify-center px-8">
+      <div className="relative z-10 min-h-screen flex items-center justify-center px-8" style={{ zIndex: 10 }}>
         <div className="max-w-3xl text-center">
           <p className="text-xs font-bold text-[#00A8E8] uppercase tracking-widest mb-6">
             Autoevaluación de Hard Skills
@@ -161,7 +135,7 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
       </div>
 
       {/* Roles Grid */}
-      <div className="relative z-10 max-w-6xl mx-auto px-8 pb-20" id="roles">
+      <div className="relative max-w-6xl mx-auto px-8 pb-20" style={{ zIndex: 10 }} id="roles">
         <h2 className="text-5xl font-bold text-[#0F0F0F] mb-16 text-center">
           Elige tu rol
         </h2>
@@ -224,7 +198,7 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
       </div>
 
       {/* Footer */}
-      <div className="relative z-10 border-t border-[#E5E3E0] mt-20 py-12">
+      <div className="relative border-t border-[#E5E3E0] mt-20 py-12" style={{ zIndex: 10 }}>
         <div className="max-w-6xl mx-auto px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
           <p className="text-sm text-[#666]">
             Basado en <span className="font-semibold text-[#0F0F0F]">Career Path 2026</span> — framework agnóstico
