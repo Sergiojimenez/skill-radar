@@ -23,8 +23,8 @@ export default function SpiderChart({
   }, [blockNames, blockLevels]);
 
   const numAxis = data.length;
-  const centerX = 200;
-  const centerY = 200;
+  const centerX = 290;
+  const centerY = 210;
   const radius = 150;
 
   const angleSlice = (Math.PI * 2) / numAxis;
@@ -44,22 +44,74 @@ export default function SpiderChart({
     })
     .join(' ');
 
+  // Calculate path length for stroke animation
+  let polygonPath = points
+    .map((p) => {
+      const r = (p.value / maxLevel) * radius;
+      const x = centerX + r * Math.cos(p.angle);
+      const y = centerY + r * Math.sin(p.angle);
+      return [x, y];
+    });
+  polygonPath.push(polygonPath[0]); // Close path
+
+  let totalLength = 0;
+  for (let i = 0; i < polygonPath.length - 1; i++) {
+    const dx = polygonPath[i + 1][0] - polygonPath[i][0];
+    const dy = polygonPath[i + 1][1] - polygonPath[i][1];
+    totalLength += Math.sqrt(dx * dx + dy * dy);
+  }
+
   const gridLevels = Array.from({ length: maxLevel }, (_, i) => i + 1);
 
-  // Paleta unificada: teal/cyan principal
   const getColor = (index: number) => {
     const palette = [
-      '#00A8E8', // teal (principal)
-      '#A855F7', // purple
-      '#F59E0B', // amber
-      '#10B981', // emerald
+      '#00A8E8',
+      '#A855F7',
+      '#F59E0B',
+      '#10B981',
     ];
     return palette[index % palette.length];
   };
 
   return (
     <div className="flex justify-center">
-      <svg width="420" height="420" viewBox="0 0 420 420" className="drop-shadow-sm">
+      <style>{`
+        @keyframes polygonDraw {
+          0% {
+            stroke-dashoffset: ${totalLength};
+          }
+          60% {
+            stroke-dashoffset: 0;
+          }
+          100% {
+            stroke-dashoffset: 0;
+          }
+        }
+
+        @keyframes vertexFadeIn {
+          0% {
+            opacity: 0;
+            r: 2;
+          }
+          100% {
+            opacity: 1;
+            r: 6;
+          }
+        }
+
+        .spider-polygon-animated {
+          animation: polygonDraw 1.2s ease-out forwards;
+          stroke-dasharray: ${totalLength};
+        }
+
+        .spider-vertex-animated {
+          animation: vertexFadeIn 0.6s ease-out forwards;
+        }
+
+        ${points.map((_, i) => `.vertex-${i} { animation-delay: ${0.4 + i * 0.1}s; }`).join('\n')}
+      `}</style>
+
+      <svg width="580" height="420" viewBox="0 0 580 420" className="drop-shadow-sm max-w-full">
         {/* Grid levels */}
         {gridLevels.map((level) => {
           const r = (level / maxLevel) * radius;
@@ -70,14 +122,14 @@ export default function SpiderChart({
                 cy={centerY}
                 r={r}
                 fill="none"
-                stroke="#E5E3E0"
+                stroke="var(--border)"
                 strokeWidth="1"
               />
               <text
                 x={centerX + r + 8}
                 y={centerY - 8}
                 fontSize="12"
-                fill="#0F0F0F"
+                fill="var(--text)"
                 fontWeight="600"
                 fontFamily="Inter, sans-serif"
               >
@@ -95,7 +147,7 @@ export default function SpiderChart({
               y1={centerY}
               x2={p.x}
               y2={p.y}
-              stroke="#E5E3E0"
+              stroke="var(--border)"
               strokeWidth="1"
             />
 
@@ -106,7 +158,7 @@ export default function SpiderChart({
               dominantBaseline="middle"
               fontSize="14"
               fontWeight="700"
-              fill="#0F0F0F"
+              fill="var(--text)"
               fontFamily="'Crimson Text', serif"
             >
               {p.name}
@@ -133,7 +185,7 @@ export default function SpiderChart({
               strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
-              className={animated ? 'animate-pulse' : ''}
+              className={animated ? 'spider-polygon-animated' : ''}
             />
 
             {points.map((p, i) => {
@@ -147,9 +199,10 @@ export default function SpiderChart({
                   cy={y}
                   r="6"
                   fill={getColor(i)}
-                  stroke="#FAFAF8"
+                  stroke="var(--bg)"
                   strokeWidth="2.5"
-                  opacity="1"
+                  opacity={animated ? "0" : "1"}
+                  className={animated ? `spider-vertex-animated vertex-${i}` : ''}
                 />
               );
             })}

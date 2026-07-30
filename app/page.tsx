@@ -1,8 +1,8 @@
 import { loadFramework } from '@/lib/framework';
-import RoleSelector from '@/components/RoleSelector';
+import HomeClient from '@/components/HomeClient';
 
 export default async function Home() {
   const framework = await loadFramework();
 
-  return <RoleSelector framework={framework} />;
+  return <HomeClient framework={framework} />;
 }

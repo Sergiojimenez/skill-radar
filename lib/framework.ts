@@ -1,19 +1,19 @@
 import { SkillsFramework } from './types';
 
-// Importar JSON en build-time
-import framework from '@/public/skills_framework.json';
+// Importar JSON en build-time (ambos idiomas)
+import frameworkES from '@/public/skills_framework.json';
+import frameworkEN from '@/public/skills_framework_en.json';
+
+export type Language = 'es' | 'en';
 
 /**
- * Devuelve el framework sincronamente.
- * El JSON se importa directamente en build-time.
+ * Devuelve el framework según el idioma.
  */
-export async function loadFramework(): Promise<SkillsFramework> {
-  return framework as unknown as SkillsFramework;
+export async function loadFramework(lang: Language = 'es'): Promise<SkillsFramework> {
+  const fw = lang === 'en' ? frameworkEN : frameworkES;
+  return fw as unknown as SkillsFramework;
 }
 
-/**
- * No-op para compatibilidad.
- */
 export function invalidateCache() {
   // No-op
 }

@@ -1,6 +1,9 @@
 'use client';
 
+import { useContext } from 'react';
 import { Question } from '@/lib/types';
+import { AppContext } from '@/lib/context';
+import { t } from '@/lib/i18n';
 
 interface QuestionCardProps {
   question: Question;
@@ -12,7 +15,7 @@ interface QuestionCardProps {
   isTransitioning?: boolean;
 }
 
-const LEVEL_BADGES = ['Aprendizaje', 'Adopción', 'Maestría', 'Legacy'];
+const LEVEL_KEYS = ['level.aprendizaje', 'level.adopcion', 'level.maestria', 'level.legacy'];
 const LEVEL_COLORS = {
   1: { accent: '#F59E0B', label: 'Fundamental' },
   2: { accent: '#00A8E8', label: 'Profundo' },
@@ -29,6 +32,9 @@ export default function QuestionCard({
   isAnswered = false,
   isTransitioning = false
 }: QuestionCardProps) {
+  const context = useContext(AppContext);
+  const lang = context?.lang || 'es';
+
   return (
     <div className={`space-y-6 transition-opacity duration-500 ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}>
       <style>{`
@@ -55,15 +61,15 @@ export default function QuestionCard({
       `}</style>
 
       {/* Skill Name + Description */}
-      <div className="bg-[#F5F3F0] rounded-lg p-6 border border-[#E5E3E0]">
-        <p className="text-xs font-bold text-[#00A8E8] uppercase tracking-wider mb-2">
-          Evaluando
+      <div className="bg-[var(--bg-alt)] rounded-lg p-6 border border-[var(--border)]">
+        <p className="text-xs font-bold text-[var(--accent)] uppercase tracking-wider mb-2">
+          {t('quiz.evaluating', lang)}
         </p>
-        <h2 style={{ fontFamily: "'Crimson Text', serif" }} className="text-2xl font-bold text-[#0F0F0F] mb-2">
+        <h2 style={{ fontFamily: "'Crimson Text', serif" }} className="text-2xl font-bold text-[var(--text)] mb-2">
           {skillName || question.question}
         </h2>
         {skillDescription && (
-          <p className="text-sm text-[#404040] leading-relaxed">
+          <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
             {skillDescription}
           </p>
         )}
@@ -83,12 +89,12 @@ export default function QuestionCard({
               disabled={isAnswered}
               className={`relative rounded-lg p-6 text-left transition-all duration-300 group border-2 ${
                 isSelected
-                  ? `border-[${color.accent}] bg-white shadow-lg selected-answer`
-                  : 'border-[#E5E3E0] bg-white/50 hover:bg-white hover:border-[#00A8E8]'
+                  ? 'shadow-lg selected-answer'
+                  : 'hover:border-[var(--accent)]'
               } ${isAnswered ? 'cursor-not-allowed opacity-75' : ''}`}
               style={{
-                borderColor: isSelected ? color.accent : '#E5E3E0',
-                backgroundColor: isSelected ? '#FFFFFF' : '#FFFBF8',
+                borderColor: isSelected ? color.accent : 'var(--border)',
+                backgroundColor: 'var(--bg-alt)',
               }}
             >
               {/* Badge */}
@@ -99,11 +105,11 @@ export default function QuestionCard({
                   color: color.accent,
                 }}
               >
-                {LEVEL_BADGES[level - 1]}
+                {t(LEVEL_KEYS[level - 1], lang)}
               </div>
 
               {/* Text */}
-              <p className="text-sm text-[#404040] leading-relaxed group-hover:text-[#0F0F0F] transition-colors">
+              <p className="text-sm text-[var(--text-secondary)] leading-relaxed group-hover:text-[var(--text)] transition-colors">
                 {option.label}
               </p>
 

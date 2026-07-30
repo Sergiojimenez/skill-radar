@@ -1,6 +1,9 @@
 'use client';
 
+import { useContext } from 'react';
 import { QuizResult, Role } from '@/lib/types';
+import { AppContext } from '@/lib/context';
+import { t } from '@/lib/i18n';
 
 interface PDFExporterProps {
   result: QuizResult;
@@ -8,6 +11,9 @@ interface PDFExporterProps {
 }
 
 export default function PDFExporter({ result, role }: PDFExporterProps) {
+  const context = useContext(AppContext);
+  const lang = context?.lang || 'es';
+
   const handleExportPDF = async () => {
     try {
       const levelNames = role.aggregation_rule.level_names;
@@ -187,7 +193,7 @@ export default function PDFExporter({ result, role }: PDFExporterProps) {
       onClick={handleExportPDF}
       className="px-6 py-3 rounded-lg bg-[#00A8E8] text-white text-sm font-semibold hover:bg-[#0095c7] transition-colors"
     >
-      ↓ Descargar resultado
+      {t('results.download', lang)}
     </button>
   );
 }

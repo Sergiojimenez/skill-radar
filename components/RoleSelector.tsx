@@ -1,7 +1,10 @@
 'use client';
 
 import Link from 'next/link';
+import { useContext } from 'react';
 import { SkillsFramework } from '@/lib/types';
+import { AppContext } from '@/lib/context';
+import { t } from '@/lib/i18n';
 
 export interface RoleSelectorProps {
   framework: SkillsFramework;
@@ -15,10 +18,12 @@ const roleColors: Record<string, string> = {
 };
 
 export default function RoleSelector({ framework }: RoleSelectorProps) {
+  const context = useContext(AppContext);
+  const lang = context?.lang || 'es';
   const roles = Object.keys(framework.roles);
 
   return (
-    <div className="min-h-screen bg-[#FAFAF8] overflow-hidden relative">
+    <div className="min-h-screen bg-[var(--bg)] overflow-hidden relative text-[var(--text)]">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
 
@@ -78,6 +83,11 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
           background-size: 400% 400%;
           animation: gradientShift 12s ease infinite;
           pointer-events: none;
+        }
+
+        :root.dark .animated-bg {
+          background: linear-gradient(-45deg, #141414, #101820, #1a1420, #101820);
+          background-size: 400% 400%;
         }
 
         .glow-orb {
@@ -214,47 +224,50 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
 
       {/* Hero Section - Centered */}
       <div className="relative z-10 min-h-screen flex items-center justify-center px-8" style={{ zIndex: 10 }}>
-        <div className="max-w-3xl text-center">
-          <p className="text-xs font-bold text-[#00A8E8] uppercase tracking-widest mb-6">
-            Autoevaluación de Hard Skills
+        <div className="max-w-5xl text-center space-y-5">
+          <p className="text-xs font-bold text-[#00A8E8] uppercase tracking-widest">
+            {t('home.eyebrow', lang)}
           </p>
 
-          <h1 className="text-7xl md:text-8xl font-bold text-[#0F0F0F] mb-8 leading-tight">
-            Descubre dónde <br />
-            <span className="text-[#00A8E8]">destacas</span>
+          <h1
+            className="font-bold text-[var(--text)] mb-4 tracking-tight"
+            style={{ fontSize: 'clamp(3rem, 9vw, 7.5rem)', lineHeight: 0.98 }}
+          >
+            <span className="block whitespace-nowrap">{t('home.headline.part1', lang)}</span>
+            <span className="block whitespace-nowrap text-[#00A8E8]">{t('home.headline.part2', lang)}</span>
           </h1>
 
-          <p className="text-xl text-[#404040] mb-12 leading-relaxed max-w-2xl mx-auto">
-            Responde preguntas sobre tu día a día. Visualiza exactamente tu posición en cada bloque de competencias y obtén un mapa claro de crecimiento.
+          <p className="text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl mx-auto pt-2">
+            {t('home.subtitle', lang)}
           </p>
 
           {/* CTAs - Prominent */}
-          <div className="flex gap-4 flex-col sm:flex-row justify-center mb-16">
+          <div className="flex gap-4 flex-col sm:flex-row justify-center pt-6">
             <Link
               href={`/quiz/${encodeURIComponent(roles[0])}`}
               className="px-10 py-4 rounded-full bg-[#00A8E8] text-white font-bold text-lg hover:bg-[#0095c7] transition-all hover:shadow-lg hover:scale-105"
             >
-              Comenzar ahora
+              {t('home.cta.start', lang)}
             </Link>
             <a
               href="#roles"
-              className="px-10 py-4 rounded-full bg-white border-2 border-[#00A8E8] text-[#00A8E8] font-bold text-lg hover:bg-[#F0F8FF] transition-colors"
+              className="px-10 py-4 rounded-full bg-[var(--bg-alt)] border-2 border-[#00A8E8] text-[#00A8E8] font-bold text-lg hover:opacity-80 transition-colors"
             >
-              Ver todos los roles
+              {t('home.cta.roles', lang)}
             </a>
           </div>
 
           {/* Trust indicator */}
-          <p className="text-sm text-[#666]">
-            Evaluación completa en <span className="font-bold">~5 minutos</span> • Resultados instantáneos
+          <p className="text-sm text-[var(--text-secondary)] pt-2">
+            {t('home.trust', lang)}
           </p>
         </div>
       </div>
 
       {/* Roles Grid */}
       <div className="relative max-w-6xl mx-auto px-8 pb-20" style={{ zIndex: 10 }} id="roles">
-        <h2 className="text-5xl font-bold text-[#0F0F0F] mb-16 text-center">
-          Elige tu rol
+        <h2 className="text-5xl font-bold text-[var(--text)] mb-16 text-center">
+          {t('home.roles.title', lang)}
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -271,35 +284,35 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
               <Link
                 key={roleId}
                 href={`/quiz/${encodeURIComponent(roleId)}`}
-                className="group block rounded-2xl border-2 border-[#E5E3E0] bg-white/95 backdrop-blur-sm p-8 overflow-hidden hover:border-[#00A8E8] hover:shadow-2xl hover:scale-105 transition-all duration-300"
+                className="group block rounded-2xl border-2 border-[var(--border)] bg-[var(--bg-alt)]/95 backdrop-blur-sm p-8 overflow-hidden hover:border-[#00A8E8] hover:shadow-2xl hover:scale-105 transition-all duration-300"
               >
-                <h3 style={{ fontFamily: "'Crimson Text', serif" }} className="text-3xl font-bold text-[#0F0F0F] mb-2">
+                <h3 style={{ fontFamily: "'Crimson Text', serif" }} className="text-3xl font-bold text-[var(--text)] mb-2">
                   {role.name}
                 </h3>
-                <p className="text-sm text-[#666] mb-6">
-                  Evaluación completa de competencias
+                <p className="text-sm text-[var(--text-secondary)] mb-6">
+                  {t('home.roles.subtitle', lang)}
                 </p>
 
                 {/* Metrics Grid */}
-                <div className="grid grid-cols-3 gap-4 mb-6 pb-6 border-b border-[#E5E3E0]">
+                <div className="grid grid-cols-3 gap-4 mb-6 pb-6 border-b border-[var(--border)]">
                   <div>
-                    <p className="text-xs font-bold text-[#00A8E8] uppercase mb-1">Bloques</p>
-                    <p className="text-2xl font-bold text-[#0F0F0F]">{blockCount}</p>
+                    <p className="text-xs font-bold text-[#00A8E8] uppercase mb-1">{t('home.roles.blocks', lang)}</p>
+                    <p className="text-2xl font-bold text-[var(--text)]">{blockCount}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-[#00A8E8] uppercase mb-1">Skills</p>
-                    <p className="text-2xl font-bold text-[#0F0F0F]">{skillCount}</p>
+                    <p className="text-xs font-bold text-[#00A8E8] uppercase mb-1">{t('home.roles.skills', lang)}</p>
+                    <p className="text-2xl font-bold text-[var(--text)]">{skillCount}</p>
                   </div>
                   <div>
-                    <p className="text-xs font-bold text-[#00A8E8] uppercase mb-1">Preguntas</p>
-                    <p className="text-2xl font-bold text-[#0F0F0F]">{role.questions.length}</p>
+                    <p className="text-xs font-bold text-[#00A8E8] uppercase mb-1">{t('home.roles.questions', lang)}</p>
+                    <p className="text-2xl font-bold text-[var(--text)]">{role.questions.length}</p>
                   </div>
                 </div>
 
                 {/* CTA */}
                 <div className="flex items-center justify-between">
                   <span className="text-sm font-semibold text-[#00A8E8] group-hover:translate-x-1 transition-transform">
-                    Empezar evaluación
+                    {t('home.roles.cta', lang)}
                   </span>
                   <span
                     className="text-2xl font-bold group-hover:translate-x-1 transition-transform"
@@ -315,16 +328,16 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
       </div>
 
       {/* Footer */}
-      <div className="relative border-t border-[#E5E3E0] mt-20 py-12" style={{ zIndex: 10 }}>
+      <div className="relative border-t border-[var(--border)] mt-20 py-12" style={{ zIndex: 10 }}>
         <div className="max-w-6xl mx-auto px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-6">
-          <p className="text-sm text-[#666]">
-            Basado en <span className="font-semibold text-[#0F0F0F]">Career Path 2026</span> — framework agnóstico
+          <p className="text-sm text-[var(--text-secondary)]">
+            {t('home.footer.credit', lang)}
           </p>
           <Link
             href="/admin"
             className="text-sm text-[#00A8E8] hover:text-[#0095c7] font-semibold transition-colors"
           >
-            Editor →
+            {t('home.footer.editor', lang)} →
           </Link>
         </div>
       </div>
