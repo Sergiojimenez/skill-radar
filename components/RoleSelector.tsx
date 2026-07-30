@@ -178,32 +178,36 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
               </linearGradient>
             </defs>
 
-            {/* Connecting lines */}
-            <line x1="150" y1="100" x2="350" y2="250" className="connection" />
-            <line x1="350" y1="250" x2="600" y2="150" className="connection" />
-            <line x1="600" y1="150" x2="800" y2="400" className="connection" />
-            <line x1="800" y1="400" x2="950" y2="200" className="connection" />
-            <line x1="950" y1="200" x2="600" y2="150" className="connection" />
-            <line x1="150" y1="100" x2="600" y2="150" className="connection" />
-            <line x1="350" y1="250" x2="800" y2="400" className="connection" />
+            {/* Network group - top cluster with drift-1 */}
+            <g id="network-top" style={{ animation: 'drift-1 8s ease-in-out infinite' }}>
+              <line x1="150" y1="100" x2="350" y2="250" className="connection" />
+              <line x1="350" y1="250" x2="600" y2="150" className="connection" />
+              <line x1="600" y1="150" x2="800" y2="400" className="connection" />
+              <line x1="800" y1="400" x2="950" y2="200" className="connection" />
+              <line x1="950" y1="200" x2="600" y2="150" className="connection" />
+              <line x1="150" y1="100" x2="600" y2="150" className="connection" />
+              <line x1="350" y1="250" x2="800" y2="400" className="connection" />
 
-            <line x1="200" y1="650" x2="500" y2="550" className="connection" />
-            <line x1="500" y1="550" x2="750" y2="700" className="connection" />
-            <line x1="750" y1="700" x2="950" y2="550" className="connection" />
-            <line x1="950" y1="550" x2="500" y2="550" className="connection" />
-            <line x1="200" y1="650" x2="750" y2="700" className="connection" />
+              <circle id="node-1" cx="150" cy="100" r="4" fill="#00A8E8" className="node" style={{ animation: 'pulse-node 3s ease-in-out infinite' }} />
+              <circle id="node-2" cx="350" cy="250" r="4" fill="#A855F7" className="node" style={{ animation: 'pulse-node 3s ease-in-out infinite 0.3s' }} />
+              <circle id="node-3" cx="600" cy="150" r="4" fill="#00A8E8" className="node" style={{ animation: 'pulse-node 3s ease-in-out infinite 0.6s' }} />
+              <circle id="node-4" cx="800" cy="400" r="4" fill="#A855F7" className="node" style={{ animation: 'pulse-node 3s ease-in-out infinite 0.9s' }} />
+              <circle id="node-5" cx="950" cy="200" r="4" fill="#00A8E8" className="node" style={{ animation: 'pulse-node 3s ease-in-out infinite 1.2s' }} />
+            </g>
 
-            {/* Nodes */}
-            <circle id="node-1" cx="150" cy="100" r="4" fill="#00A8E8" className="node" />
-            <circle id="node-2" cx="350" cy="250" r="4" fill="#A855F7" className="node" />
-            <circle id="node-3" cx="600" cy="150" r="4" fill="#00A8E8" className="node" />
-            <circle id="node-4" cx="800" cy="400" r="4" fill="#A855F7" className="node" />
-            <circle id="node-5" cx="950" cy="200" r="4" fill="#00A8E8" className="node" />
+            {/* Network group - bottom cluster with drift-2 */}
+            <g id="network-bottom" style={{ animation: 'drift-2 9s ease-in-out infinite' }}>
+              <line x1="200" y1="650" x2="500" y2="550" className="connection" />
+              <line x1="500" y1="550" x2="750" y2="700" className="connection" />
+              <line x1="750" y1="700" x2="950" y2="550" className="connection" />
+              <line x1="950" y1="550" x2="500" y2="550" className="connection" />
+              <line x1="200" y1="650" x2="750" y2="700" className="connection" />
 
-            <circle id="node-6" cx="200" cy="650" r="4" fill="#A855F7" className="node" />
-            <circle id="node-7" cx="500" cy="550" r="4" fill="#00A8E8" className="node" />
-            <circle id="node-8" cx="750" cy="700" r="4" fill="#A855F7" className="node" />
-            <circle id="node-9" cx="950" cy="550" r="4" fill="#00A8E8" className="node" />
+              <circle id="node-6" cx="200" cy="650" r="4" fill="#A855F7" className="node" style={{ animation: 'pulse-node 3s ease-in-out infinite' }} />
+              <circle id="node-7" cx="500" cy="550" r="4" fill="#00A8E8" className="node" style={{ animation: 'pulse-node 3s ease-in-out infinite 0.3s' }} />
+              <circle id="node-8" cx="750" cy="700" r="4" fill="#A855F7" className="node" style={{ animation: 'pulse-node 3s ease-in-out infinite 0.6s' }} />
+              <circle id="node-9" cx="950" cy="550" r="4" fill="#00A8E8" className="node" style={{ animation: 'pulse-node 3s ease-in-out infinite 0.9s' }} />
+            </g>
           </svg>
         </div>
       </div>
