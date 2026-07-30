@@ -7,60 +7,80 @@ export interface RoleSelectorProps {
   framework: SkillsFramework;
 }
 
+const roleColors: Record<string, { border: string; bg: string; hover: string }> = {
+  'Product Design': { border: 'border-l-4 border-l-[#FF6B35]', bg: 'bg-white/40', hover: 'hover:bg-white/50' },
+  'Vídeo y Motion': { border: 'border-l-4 border-l-[#00A8E8]', bg: 'bg-white/35', hover: 'hover:bg-white/45' },
+  'Creativo y ASO': { border: 'border-l-4 border-l-[#F59E0B]', bg: 'bg-white/35', hover: 'hover:bg-white/45' },
+  'Design Manager': { border: 'border-l-4 border-l-[#A855F7]', bg: 'bg-white/35', hover: 'hover:bg-white/45' },
+};
+
 export default function RoleSelector({ framework }: RoleSelectorProps) {
   const roles = Object.keys(framework.roles);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 flex flex-col items-center justify-center p-6">
-      <div className="max-w-4xl w-full">
+    <div className="min-h-screen bg-[#FAFAF8] flex flex-col items-center justify-center p-8">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+        * {
+          font-family: 'Inter', system-ui, sans-serif;
+        }
+        h1, h2, h3, h4, h5, h6 {
+          font-family: 'Crimson Text', Georgia, serif;
+        }
+      `}</style>
+
+      <div className="max-w-5xl w-full">
         {/* Header */}
-        <div className="text-center mb-16">
-          <h1 className="text-6xl font-black text-white mb-4">Skill Radar</h1>
-          <p className="text-xl text-purple-200 max-w-2xl mx-auto">
-            Descubre tu posición en hard skills de diseño. Responde preguntas sobre tu día a día y
-            visualiza dónde destacas.
+        <div className="mb-24">
+          <h1 className="text-7xl font-bold text-[#0F0F0F] mb-6 tracking-tight">
+            Skill<br />Radar
+          </h1>
+          <p className="text-lg text-[#404040] max-w-2xl leading-relaxed font-normal">
+            Descubre tu posición en hard skills de diseño. Responde preguntas sobre tu día a día y visualiza dónde destacas.
           </p>
         </div>
 
-        {/* Role Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-          {roles.map((roleId) => {
+        {/* Role Grid - Asymmetric */}
+        <div className="space-y-6 mb-20">
+          {roles.map((roleId, idx) => {
             const role = framework.roles[roleId];
+            const colors = roleColors[role.name] || roleColors['Product Design'];
+            const isEven = idx % 2 === 0;
+
             return (
               <Link
                 key={roleId}
                 href={`/quiz/${encodeURIComponent(roleId)}`}
-                className="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-white/10 to-white/5 border border-white/20 p-8 hover:border-white/40 transition-all duration-300 hover:shadow-2xl hover:shadow-purple-500/20"
+                className={`group block ${colors.border} ${colors.bg} ${colors.hover} rounded-lg p-8 transition-all duration-200 hover:shadow-sm ${isEven ? 'max-w-2xl' : 'max-w-2xl ml-auto'}`}
               >
-                {/* Animated gradient background on hover */}
-                <div className="absolute inset-0 bg-gradient-to-br from-purple-500 via-pink-500 to-purple-500 opacity-0 group-hover:opacity-10 transition-opacity duration-300" />
-
-                <div className="relative z-10">
-                  <h2 className="text-2xl font-bold text-white mb-3 group-hover:text-purple-300 transition-colors">
+                <div className="flex items-start justify-between mb-4">
+                  <h2 className="text-3xl font-bold text-[#0F0F0F]">
                     {role.name}
                   </h2>
+                  <span className="text-xs font-semibold text-[#666] uppercase tracking-wider">
+                    Comenzar →
+                  </span>
+                </div>
 
-                  <div className="space-y-2 mb-6">
-                    <p className="text-sm text-gray-300">
-                      <span className="font-semibold text-purple-300">
-                        {Object.keys(role.blocks).length}
-                      </span>{' '}
-                      Bloques de competencia
-                    </p>
-                    <p className="text-sm text-gray-300">
-                      <span className="font-semibold text-purple-300">
-                        {Object.values(role.blocks).reduce((acc, b) => acc + Object.keys(b.skills).length, 0)}
-                      </span>{' '}
-                      Hard skills a evaluar
-                    </p>
-                    <p className="text-sm text-gray-300">
-                      <span className="font-semibold text-purple-300">{role.questions.length}</span>{' '}
-                      Preguntas
+                <div className="flex gap-12 mb-0">
+                  <div>
+                    <p className="text-sm text-[#666] mb-1">Bloques</p>
+                    <p className="text-2xl font-bold text-[#0F0F0F]">
+                      {Object.keys(role.blocks).length}
                     </p>
                   </div>
-
-                  <div className="flex items-center text-purple-300 text-sm font-semibold group-hover:translate-x-2 transition-transform">
-                    Comenzar evaluación <span className="ml-2">→</span>
+                  <div>
+                    <p className="text-sm text-[#666] mb-1">Hard Skills</p>
+                    <p className="text-2xl font-bold text-[#0F0F0F]">
+                      {Object.values(role.blocks).reduce((acc, b) => acc + Object.keys(b.skills).length, 0)}
+                    </p>
+                  </div>
+                  <div>
+                    <p className="text-sm text-[#666] mb-1">Preguntas</p>
+                    <p className="text-2xl font-bold text-[#0F0F0F]">
+                      {role.questions.length}
+                    </p>
                   </div>
                 </div>
               </Link>
@@ -69,15 +89,13 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
         </div>
 
         {/* Footer info */}
-        <div className="text-center text-sm text-gray-400 border-t border-white/10 pt-8">
-          <p>
-            Basado en <span className="font-semibold">Career Path 2026</span> — marco de hard skills agnóstico.
+        <div className="border-t border-[#E5E3E0] pt-12 pb-8">
+          <p className="text-sm text-[#666] mb-3">
+            Basado en <span className="font-semibold text-[#0F0F0F]">Career Path 2026</span> — framework de hard skills agnóstico.
           </p>
-          <p className="mt-2">
-            <Link href="/admin" className="text-purple-400 hover:text-purple-300 underline">
-              Editor de contenido
-            </Link>
-          </p>
+          <Link href="/admin" className="text-sm text-[#FF6B35] hover:text-[#E55A25] font-semibold transition-colors">
+            Editor de contenido →
+          </Link>
         </div>
       </div>
     </div>
