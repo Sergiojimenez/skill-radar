@@ -27,7 +27,6 @@ export default function SpiderChart({
   const centerY = 200;
   const radius = 150;
 
-  // Calcular puntos de los ejes
   const angleSlice = (Math.PI * 2) / numAxis;
   const points = data.map((d, i) => {
     const angle = angleSlice * i - Math.PI / 2;
@@ -36,7 +35,6 @@ export default function SpiderChart({
     return { ...d, angle, x, y };
   });
 
-  // Polígono del usuario (con su valor)
   const polygonPoints = points
     .map((p) => {
       const r = (p.value / maxLevel) * radius;
@@ -46,27 +44,22 @@ export default function SpiderChart({
     })
     .join(' ');
 
-  // Grillas de nivel (círculos)
   const gridLevels = Array.from({ length: maxLevel }, (_, i) => i + 1);
 
-  // Colores: gradient por bloque
-  const colors = [
-    '#ec4899', // pink
-    '#8b5cf6', // purple
-    '#3b82f6', // blue
-    '#06b6d4', // cyan
-    '#10b981', // emerald
-    '#f59e0b', // amber
-  ];
-
-  const getColor = (index: number) => colors[index % colors.length];
+  // Paleta unificada: teal/cyan principal
+  const getColor = (index: number) => {
+    const palette = [
+      '#00A8E8', // teal (principal)
+      '#A855F7', // purple
+      '#F59E0B', // amber
+      '#10B981', // emerald
+    ];
+    return palette[index % palette.length];
+  };
 
   return (
     <div className="flex justify-center">
-      <svg width="420" height="420" viewBox="0 0 420 420" className="drop-shadow-xl">
-        {/* Background circle */}
-        <circle cx={centerX} cy={centerY} r={radius + 10} fill="rgba(255,255,255,0.02)" />
-
+      <svg width="420" height="420" viewBox="0 0 420 420" className="drop-shadow-sm">
         {/* Grid levels */}
         {gridLevels.map((level) => {
           const r = (level / maxLevel) * radius;
@@ -77,16 +70,16 @@ export default function SpiderChart({
                 cy={centerY}
                 r={r}
                 fill="none"
-                stroke="rgba(255,255,255,0.1)"
+                stroke="#E5E3E0"
                 strokeWidth="1"
-                strokeDasharray="4,4"
               />
               <text
-                x={centerX + r + 5}
-                y={centerY - 5}
-                fontSize="11"
-                fill="rgba(255,255,255,0.3)"
+                x={centerX + r + 8}
+                y={centerY - 8}
+                fontSize="12"
+                fill="#0F0F0F"
                 fontWeight="600"
+                fontFamily="Inter, sans-serif"
               >
                 {level}
               </text>
@@ -97,36 +90,34 @@ export default function SpiderChart({
         {/* Axes and labels */}
         {points.map((p, i) => (
           <g key={`axis-${i}`}>
-            {/* Axis line */}
             <line
               x1={centerX}
               y1={centerY}
               x2={p.x}
               y2={p.y}
-              stroke="rgba(255,255,255,0.15)"
+              stroke="#E5E3E0"
               strokeWidth="1"
             />
 
-            {/* Label */}
             <text
-              x={centerX + (radius + 35) * Math.cos(p.angle)}
-              y={centerY + (radius + 35) * Math.sin(p.angle)}
+              x={centerX + (radius + 40) * Math.cos(p.angle)}
+              y={centerY + (radius + 40) * Math.sin(p.angle)}
               textAnchor="middle"
               dominantBaseline="middle"
-              fontSize="13"
+              fontSize="14"
               fontWeight="700"
-              fill="rgba(255,255,255,0.9)"
+              fill="#0F0F0F"
+              fontFamily="'Crimson Text', serif"
             >
               {p.name}
             </text>
 
-            {/* Vertex circle */}
             <circle
               cx={p.x}
               cy={p.y}
               r="4"
               fill={getColor(i)}
-              opacity="0.6"
+              opacity="0.7"
             />
           </g>
         ))}
@@ -137,15 +128,14 @@ export default function SpiderChart({
             <polygon
               points={polygonPoints}
               fill="url(#gradientFill)"
-              fillOpacity={animated ? 0.25 : 0.2}
-              stroke={`url(#gradientStroke)`}
-              strokeWidth="2.5"
+              fillOpacity="0.2"
+              stroke="url(#gradientStroke)"
+              strokeWidth="3"
               strokeLinecap="round"
               strokeLinejoin="round"
               className={animated ? 'animate-pulse' : ''}
             />
 
-            {/* Vertices on polygon */}
             {points.map((p, i) => {
               const r = (p.value / maxLevel) * radius;
               const x = centerX + r * Math.cos(p.angle);
@@ -155,11 +145,11 @@ export default function SpiderChart({
                   key={`vertex-${i}`}
                   cx={x}
                   cy={y}
-                  r="5"
+                  r="6"
                   fill={getColor(i)}
-                  stroke="white"
-                  strokeWidth="2"
-                  opacity="0.9"
+                  stroke="#FAFAF8"
+                  strokeWidth="2.5"
+                  opacity="1"
                 />
               );
             })}
@@ -169,12 +159,12 @@ export default function SpiderChart({
         {/* Gradients */}
         <defs>
           <linearGradient id="gradientFill" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ec4899" stopOpacity="1" />
-            <stop offset="100%" stopColor="#8b5cf6" stopOpacity="1" />
+            <stop offset="0%" stopColor="#00A8E8" stopOpacity="0.4" />
+            <stop offset="100%" stopColor="#A855F7" stopOpacity="0.4" />
           </linearGradient>
           <linearGradient id="gradientStroke" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ec4899" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0.8" />
+            <stop offset="0%" stopColor="#00A8E8" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#A855F7" stopOpacity="0.9" />
           </linearGradient>
         </defs>
       </svg>

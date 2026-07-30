@@ -1,14 +1,14 @@
 'use client';
 
 interface ProgressBarProps {
-  progress: number; // 0-1
+  progress: number;
 }
 
 export default function ProgressBar({ progress }: ProgressBarProps) {
   return (
-    <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden">
+    <div className="w-full h-2 bg-[#E5E3E0] rounded-full overflow-hidden">
       <div
-        className="h-full bg-gradient-to-r from-purple-500 via-pink-500 to-purple-500 transition-all duration-300"
+        className="h-full bg-gradient-to-r from-[#00A8E8] to-[#A855F7] transition-all duration-300 ease-out"
         style={{ width: `${progress * 100}%` }}
       />
     </div>

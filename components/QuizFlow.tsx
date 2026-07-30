@@ -25,11 +25,9 @@ export default function QuizFlow({ role, onComplete }: QuizFlowProps) {
         [currentQuestion.id]: level,
       }));
 
-      // Auto-advance
       if (currentIndex < questions.length - 1) {
         setCurrentIndex(currentIndex + 1);
       } else {
-        // Quiz complete
         onComplete(answers);
       }
     },
@@ -43,27 +41,33 @@ export default function QuizFlow({ role, onComplete }: QuizFlowProps) {
   }, [currentIndex]);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 p-6">
+    <div className="min-h-screen bg-[#FAFAF8] p-6">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+      `}</style>
+
       <div className="max-w-3xl mx-auto">
         {/* Header */}
-        <div className="mb-8">
-          <div className="flex items-baseline justify-between mb-4">
-            <h1 className="text-3xl font-black text-white">{role.name}</h1>
-            <span className="text-sm text-gray-400">
-              Pregunta {currentIndex + 1} de {questions.length}
+        <div className="mb-12">
+          <div className="flex items-baseline justify-between mb-6">
+            <h1 style={{ fontFamily: "'Crimson Text', serif" }} className="text-5xl font-bold text-[#0F0F0F]">
+              {role.name}
+            </h1>
+            <span className="text-sm text-[#666] font-semibold">
+              {currentIndex + 1} / {questions.length}
             </span>
           </div>
           <ProgressBar progress={progress} />
         </div>
 
-        {/* Current block indicator */}
-        <div className="mb-8 p-4 rounded-lg bg-white/5 border border-white/10">
-          <span className="text-xs font-semibold text-purple-300 uppercase tracking-wider">
+        {/* Block indicator */}
+        <div className="mb-8 p-4 rounded-lg bg-[#F5F3F0] border border-[#E5E3E0]">
+          <span className="text-xs font-bold text-[#00A8E8] uppercase tracking-wider">
             Bloque: {currentQuestion.block_id}
           </span>
           {currentQuestion.type === 'cross_skill' && (
-            <div className="mt-2 text-xs text-gray-400">
-              <span>Involucra múltiples skills</span>
+            <div className="mt-2 text-xs text-[#666]">
+              Involucra múltiples skills
             </div>
           )}
         </div>
@@ -76,18 +80,18 @@ export default function QuizFlow({ role, onComplete }: QuizFlowProps) {
         />
 
         {/* Navigation */}
-        <div className="mt-12 flex gap-4">
+        <div className="mt-12 flex gap-4 items-center">
           <button
             onClick={handlePrev}
             disabled={currentIndex === 0}
-            className="px-6 py-2 rounded-lg bg-white/10 text-white text-sm font-semibold hover:bg-white/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+            className="px-6 py-2.5 rounded-lg bg-white border border-[#E5E3E0] text-[#0F0F0F] text-sm font-semibold hover:bg-[#FFFBF8] disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
           >
             ← Anterior
           </button>
 
           <div className="flex-1" />
 
-          <div className="text-sm text-gray-400">
+          <div className="text-sm text-[#666] font-semibold">
             {Object.keys(answers).length} de {questions.length} respondidas
           </div>
         </div>
