@@ -14,6 +14,7 @@ export default function QuizFlow({ role, onComplete }: QuizFlowProps) {
   const questions = role.questions;
   const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, number>>({});
+  const [isTransitioning, setIsTransitioning] = useState(false);
 
   const currentQuestion = questions[currentIndex];
   const progress = (currentIndex + 1) / questions.length;
@@ -32,16 +33,22 @@ export default function QuizFlow({ role, onComplete }: QuizFlowProps) {
 
   const handleAnswer = useCallback(
     (level: 1 | 2 | 3 | 4) => {
-      setAnswers((prev) => ({
-        ...prev,
+      const newAnswers = {
+        ...answers,
         [currentQuestion.id]: level,
-      }));
+      };
+      setAnswers(newAnswers);
 
-      if (currentIndex < questions.length - 1) {
-        setCurrentIndex(currentIndex + 1);
-      } else {
-        onComplete(answers);
-      }
+      // Trigger transition animation
+      setIsTransitioning(true);
+      setTimeout(() => {
+        if (currentIndex < questions.length - 1) {
+          setCurrentIndex(currentIndex + 1);
+        } else {
+          onComplete(newAnswers);
+        }
+        setIsTransitioning(false);
+      }, 500); // Match fade duration
     },
     [currentIndex, currentQuestion, questions.length, answers, onComplete]
   );
@@ -91,6 +98,8 @@ export default function QuizFlow({ role, onComplete }: QuizFlowProps) {
           onAnswer={handleAnswer}
           skillName={skillName}
           skillDescription={skillDescription}
+          isAnswered={answers[currentQuestion.id] !== undefined}
+          isTransitioning={isTransitioning}
         />
 
         {/* Navigation */}

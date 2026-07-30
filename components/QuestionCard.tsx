@@ -8,6 +8,8 @@ interface QuestionCardProps {
   onAnswer: (level: 1 | 2 | 3 | 4) => void;
   skillName?: string;
   skillDescription?: string;
+  isAnswered?: boolean;
+  isTransitioning?: boolean;
 }
 
 const LEVEL_BADGES = ['Aprendizaje', 'Adopción', 'Maestría', 'Legacy'];
@@ -23,12 +25,33 @@ export default function QuestionCard({
   selectedLevel,
   onAnswer,
   skillName,
-  skillDescription
+  skillDescription,
+  isAnswered = false,
+  isTransitioning = false
 }: QuestionCardProps) {
   return (
-    <div className="space-y-6">
+    <div className={`space-y-6 transition-opacity duration-500 ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}>
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+        @keyframes selectPulse {
+          0% { transform: scale(1); }
+          50% { transform: scale(1.05); }
+          100% { transform: scale(1); }
+        }
+
+        @keyframes checkmark {
+          0% { opacity: 0; transform: scale(0.5); }
+          100% { opacity: 1; transform: scale(1); }
+        }
+
+        .selected-answer {
+          animation: selectPulse 0.4s ease-out;
+        }
+
+        .check-icon {
+          animation: checkmark 0.5s ease-out 0.2s both;
+        }
       `}</style>
 
       {/* Skill Name + Description */}
@@ -57,11 +80,12 @@ export default function QuestionCard({
             <button
               key={level}
               onClick={() => onAnswer(level)}
+              disabled={isAnswered}
               className={`relative rounded-lg p-6 text-left transition-all duration-300 group border-2 ${
                 isSelected
-                  ? `border-[${color.accent}] bg-white shadow-md`
+                  ? `border-[${color.accent}] bg-white shadow-lg selected-answer`
                   : 'border-[#E5E3E0] bg-white/50 hover:bg-white hover:border-[#00A8E8]'
-              }`}
+              } ${isAnswered ? 'cursor-not-allowed opacity-75' : ''}`}
               style={{
                 borderColor: isSelected ? color.accent : '#E5E3E0',
                 backgroundColor: isSelected ? '#FFFFFF' : '#FFFBF8',
@@ -83,14 +107,14 @@ export default function QuestionCard({
                 {option.label}
               </p>
 
-              {/* Selection indicator */}
+              {/* Selection indicator + checkmark */}
               {isSelected && (
                 <div
-                  className="absolute top-4 right-4 w-5 h-5 rounded-full flex items-center justify-center"
+                  className="absolute top-4 right-4 w-6 h-6 rounded-full flex items-center justify-center check-icon"
                   style={{ backgroundColor: color.accent }}
                 >
                   <svg
-                    className="w-3 h-3 text-white"
+                    className="w-4 h-4 text-white"
                     fill="currentColor"
                     viewBox="0 0 20 20"
                   >
