@@ -60,10 +60,79 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
             </div>
           </div>
 
-          {/* Right: Mini Spider Visual */}
+          {/* Right: Animated Spider Chart */}
           <div className="hidden lg:flex items-center justify-center">
-            <svg width="300" height="300" viewBox="0 0 300 300" className="drop-shadow-sm">
-              {/* Grid */}
+            <style>{`
+              @keyframes spiderDraw {
+                0% {
+                  stroke-dashoffset: 400;
+                }
+                100% {
+                  stroke-dashoffset: 0;
+                }
+              }
+
+              @keyframes vertexPulse {
+                0%, 100% {
+                  r: 5;
+                  opacity: 1;
+                }
+                50% {
+                  r: 7;
+                  opacity: 0.8;
+                }
+              }
+
+              @keyframes fillGrow {
+                0% {
+                  fill-opacity: 0;
+                }
+                50% {
+                  fill-opacity: 0.15;
+                }
+                100% {
+                  fill-opacity: 0.25;
+                }
+              }
+
+              @keyframes labelFade {
+                0% {
+                  opacity: 0;
+                }
+                70% {
+                  opacity: 0;
+                }
+                100% {
+                  opacity: 1;
+                }
+              }
+
+              .spider-polygon {
+                stroke-dasharray: 400;
+                animation: spiderDraw 2.5s ease-out forwards, fillGrow 3s ease-out forwards;
+              }
+
+              .spider-vertex {
+                animation: vertexPulse 2s ease-in-out infinite;
+              }
+
+              .spider-vertex:nth-child(1) { animation-delay: 1s; }
+              .spider-vertex:nth-child(2) { animation-delay: 1.2s; }
+              .spider-vertex:nth-child(3) { animation-delay: 1.4s; }
+              .spider-vertex:nth-child(4) { animation-delay: 1.6s; }
+              .spider-vertex:nth-child(5) { animation-delay: 1.8s; }
+
+              .spider-label {
+                animation: labelFade 3s ease-out forwards;
+              }
+
+              .spider-grid {
+                opacity: 0.6;
+              }
+            `}</style>
+
+            <svg width="320" height="320" viewBox="0 0 300 300" className="drop-shadow-lg">
+              {/* Animated grid */}
               {[1, 2, 3, 4].map((level) => {
                 const r = (level / 4) * 110;
                 return (
@@ -75,6 +144,7 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
                     fill="none"
                     stroke="#E5E3E0"
                     strokeWidth="1"
+                    className="spider-grid"
                   />
                 );
               })}
@@ -96,9 +166,10 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
                       textAnchor="middle"
                       dominantBaseline="middle"
                       fontSize="13"
-                      fontWeight="600"
+                      fontWeight="700"
                       fill="#0F0F0F"
-                      fontFamily="Crimson Text, serif"
+                      fontFamily="'Crimson Text', serif"
+                      className="spider-label"
                     >
                       {label}
                     </text>
@@ -106,29 +177,45 @@ export default function RoleSelector({ framework }: RoleSelectorProps) {
                 );
               })}
 
-              {/* Sample polygon */}
+              {/* Animated polygon + fill */}
               <polygon
                 points="150,40 200,120 160,180 100,180 60,120"
-                fill="#00A8E820"
+                fill="#00A8E8"
                 stroke="#00A8E8"
-                strokeWidth="2.5"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="spider-polygon"
               />
 
-              {/* Vertices */}
-              {[150, 200, 160, 100, 60].map((x, i) => {
-                const ys = [40, 120, 180, 180, 120];
-                return (
-                  <circle
-                    key={`v-${i}`}
-                    cx={x}
-                    cy={ys[i]}
-                    r="5"
-                    fill="#00A8E8"
-                    stroke="#FAFAF8"
-                    strokeWidth="2"
-                  />
-                );
-              })}
+              {/* Animated vertices */}
+              {[
+                { x: 150, y: 40 },
+                { x: 200, y: 120 },
+                { x: 160, y: 180 },
+                { x: 100, y: 180 },
+                { x: 60, y: 120 },
+              ].map((point, i) => (
+                <circle
+                  key={`v-${i}`}
+                  cx={point.x}
+                  cy={point.y}
+                  r="5"
+                  fill="#00A8E8"
+                  stroke="#FAFAF8"
+                  strokeWidth="2.5"
+                  className="spider-vertex"
+                />
+              ))}
+
+              {/* Center pulse indicator */}
+              <circle
+                cx="150"
+                cy="150"
+                r="3"
+                fill="#00A8E8"
+                opacity="0.6"
+              />
             </svg>
           </div>
         </div>
